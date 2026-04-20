@@ -1,0 +1,281 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+#sidebar {
+  width: 380px;
+  min-width: 380px;
+  max-width: 380px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #d9dee5;
+  box-sizing: border-box;
+  padding: 18px;
+}
+
+.sidebar-header {
+  margin-bottom: 18px;
+}
+
+.sidebar-header h1 {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dfe5eb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.card h2 {
+  margin: 0 0 12px 0;
+  font-size: 17px;
+}
+
+.control-group {
+  margin-bottom: 12px;
+}
+
+.control-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.control-group select {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #cfd7df;
+  border-radius: 8px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.metric-label {
+  font-weight: 700;
+}
+
+.info-empty {
+  color: #666;
+  font-size: 14px;
+}
+
+#map-wrap {
+  position: relative;
+  flex: 1;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #d9dee5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  z-index: 999;
+  font-size: 13px;
+  min-width: 200px;
+}
+
+#legendMetric {
+  margin-top: 4px;
+  color: #444;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd7df;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f3f6f9;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+#opacityValue {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.leaflet-control-scale {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+
+.lulc-legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.95);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.lulc-legend .legend-item {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.lulc-legend span {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.hidden {
+  display: none;
+}
+
+#rasterLegend {
+  bottom: 170px;
+  right: 20px;
+}
+
+.trend-card {
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.trend-card:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+  transform: translateY(-1px);
+}
+
+.trend-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.trend-expand-hint {
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+}
+
+.trend-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+}
+
+.trend-modal.hidden {
+  display: none;
+}
+
+.trend-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.trend-modal-content {
+  position: relative;
+  width: min(1100px, 92vw);
+  height: min(700px, 85vh);
+  margin: 4vh auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #d9dee5;
+  box-shadow: 0 10px 36px rgba(0,0,0,0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.trend-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e3e8ee;
+  background: #f8fafc;
+}
+
+.trend-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.trend-close-btn {
+  width: auto;
+  min-width: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.trend-modal-body {
+  flex: 1;
+  padding: 18px;
+  min-height: 0;
+}
+
+#trendChartLarge {
+  width: 100% !important;
+  height: 100% !important;
+}

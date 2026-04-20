@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Vidarbha Soybean Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>Vidarbha Soybean Dashboard</h1>
+        <p class="subtitle">Supporting Parameters and Model-driven predictions   </p>
+      </div>
+
+      <div class="card">
+        <h2>Controls</h2>
+
+        <div class="control-group">
+          <label for="yearSelect">Year</label>
+          <select id="yearSelect">
+            <option value="2019">2019</option>
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024" selected>2024</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="metricSelect">Map metric</label>
+          <select id="metricSelect">
+            <option value="yield_tonnes_per_ha">Observed Yield</option>
+            <option value="predicted_yield">Predicted Yield</option>
+            <option value="residual">Residual</option>
+            <option value="abs_error">Absolute Error</option>
+            <option value="rainfall_sum">Rainfall Sum</option>
+            <option value="ndvi_integral">NDVI Integral</option>
+            <option value="soil_ph">Soil pH</option>
+            <option value="yield_anomaly">Yield Anomaly</option>
+            <option value="rain_anomaly">Rainfall Anomaly</option>
+            <option value="risk_flag">Risk Flag</option>
+            <option value="temp_mean_season">Temp Mean (Season)</option>
+            <option value="temp_max_season">Temp Max (Season)</option>
+            <option value="soy_fraction">Soybean Fraction</option>
+            <option value="soy_area_km2">Soybean Area (km²)</option>
+            <option value="ndvi_p90_soy">Soybean NDVI P90</option>
+            <option value="ndvi_amp_soy">Soybean NDVI Amplitude</option>
+            <option value="lswi_mean_soy">Soybean LSWI Mean</option>
+
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="districtFilter">District</label>
+          <select id="districtFilter">
+            <option value="">All</option>
+            <option value="amravati">Amravati</option>
+            <option value="nagpur">Nagpur</option>
+            <option value="wardha">Wardha</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="rasterSelect">Base Layer</label>
+        <select id="rasterSelect">
+            <option value="osm" selected>OpenStreetMap</option>
+            <option value="worldcover">LULC (WorldCover)</option>
+            <option value="cc">Sentinel-2 RGB</option>
+            <option value="fcc">Sentinel-2 False Color</option> 
+            <option value="lulc">LULC (Dynamic World)</option>
+            <option value="ndvi">NDVI</option>
+            <option value="lst">LST (Landsat)</option>
+            <option value="airtemp">Air Temp (ERA5-Land)</option>
+            <option value="soybean">Soybean Mask</option>
+        </select>
+        </div>
+
+        <div class="control-group">
+        <label for="opacitySlider">Choropleth Opacity</label>
+        <input
+            type="range"
+            id="opacitySlider"
+            min="0"
+            max="100"
+            value="78"
+            step="1"
+        />
+        <div id="opacityValue">0.78</div>
+        </div>
+                <div class="control-group">
+            <button id="exportBtn" type="button">Download Filtered CSV</button>
+        </div>
+
+      <div class="card summary-card">
+        <h2>Summary</h2>
+        <div id="summaryContent">
+          <div class="metric-row"><span class="metric-label">Talukas:</span> <span id="sumTalukas">-</span></div>
+          <div class="metric-row"><span class="metric-label">Avg Yield:</span> <span id="sumYield">-</span></div>
+          <div class="metric-row"><span class="metric-label">Avg Predicted:</span> <span id="sumPredicted">-</span></div>
+          <div class="metric-row"><span class="metric-label">Avg Rainfall:</span> <span id="sumRainfall">-</span></div>
+          <div class="metric-row"><span class="metric-label">Avg NDVI Integral:</span> <span id="sumNdvi">-</span></div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+  <h2>Forecast</h2>
+
+  <div class="control-group">
+    <label for="forecastYearSelect">Forecast Year</label>
+    <select id="forecastYearSelect">
+      <option value="2025" selected>2025</option>
+      <option value="2026">2026</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <label for="rainScenarioSelect">Rainfall Scenario</label>
+    <select id="rainScenarioSelect">
+      <option value="dry">Dry</option>
+      <option value="normal" selected>Normal</option>
+      <option value="wet">Wet</option>
+    </select>
+  </div>
+
+
+  <div class="control-group">
+    <label for="ndviScenarioSelect">NDVI Scenario</label>
+    <select id="ndviScenarioSelect">
+      <option value="weak">Weak</option>
+      <option value="normal" selected>Normal</option>
+      <option value="strong">Strong</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <button id="runForecastBtn" type="button">Run Forecast</button>
+  </div>
+</div>
+
+      <div class="card">
+        <h2>Taluka Info</h2>
+        <div id="infoContent" class="info-empty">Click a taluka on the map</div>
+      </div>
+      <div class="card trend-card" id="trendCard">
+        <div class="trend-card-header">
+          <h2>Trend</h2>
+          <span class="trend-expand-hint">Click to expand</span>
+        </div>
+        <canvas id="trendChart"></canvas>
+</div>
+
+
+<div id="trendModal" class="trend-modal hidden">
+  <div class="trend-modal-backdrop" id="trendModalBackdrop"></div>
+
+  <div class="trend-modal-content">
+    <div class="trend-modal-header">
+      <h2>Trend Details</h2>
+      <button id="closeTrendModal" type="button" class="trend-close-btn">✕</button>
+    </div>
+
+    <div class="trend-modal-body">
+      <canvas id="trendChartLarge"></canvas>
+    </div>
+  </div>
+</div>
+    </aside>
+
+    <main id="map-wrap">
+      <div id="map"></div>
+      <div id="legend" class="legend">
+        <strong>Map Metric</strong>
+        <div id="legendMetric">Observed Yield</div>
+      </div>
+
+      <div id="lulcLegend" class="lulc-legend hidden">
+        <strong>LULC Classes</strong>
+        <div class="legend-item"><span style="background:#419BDF"></span>Water</div>
+        <div class="legend-item"><span style="background:#397D49"></span>Trees</div>
+        <div class="legend-item"><span style="background:#88B053"></span>Grass</div>
+        <div class="legend-item"><span style="background:#7A87C6"></span>Flooded</div>
+        <div class="legend-item"><span style="background:#E49635"></span>Crops</div>
+        <div class="legend-item"><span style="background:#DFC35A"></span>Shrub</div>
+        <div class="legend-item"><span style="background:#C4281B"></span>Built</div>
+        <div class="legend-item"><span style="background:#A59B8F"></span>Bare</div>
+        </div>
+    
+    <div id="rasterLegend" class="lulc-legend hidden"></div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
